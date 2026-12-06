@@ -1,0 +1,33 @@
+# Problema 3. Reabastecimiento de inventario
+# Autor: Miguel Ángel Medina Jiménez
+# Grupo: 254
+# Curso: Fundamentos de Programación
+# Centro: CEAT Turbo 
+
+
+def calcular_cantidad_a_pedir(stock_actual, stock_minimo):
+    """Devuelve las unidades necesarias para alcanzar el stock mínimo."""
+    if stock_actual < stock_minimo:
+        return stock_minimo - stock_actual
+    return 0
+
+
+def main():
+    # Cada fila contiene código, nombre, stock actual y stock mínimo.
+    inventario = [
+        ["A001", "Papel fotográfico", 8, 15],
+        ["A002", "Tinta negra", 5, 5],
+        ["A003", "Vasos para sublimar", 24, 12],
+        ["A004", "Láminas MDF", 0, 6],
+        ["A005", "Bolsas para llaveros", 18, 20],
+    ]
+
+    print("INFORME DE REABASTECIMIENTO")
+    print(f"{'Artículo':<26} {'Cantidad a pedir':>17}")
+    for codigo, nombre, stock_actual, stock_minimo in inventario:
+        cantidad = calcular_cantidad_a_pedir(stock_actual, stock_minimo)
+        print(f"{nombre:<26} {cantidad:>17}")
+
+
+if __name__ == "__main__":
+    main()
